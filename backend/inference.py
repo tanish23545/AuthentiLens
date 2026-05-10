@@ -73,10 +73,16 @@ class AuthenticDetector:
         # Priority: best_deeplabv3plus(1).pth > best_deeplabv3plus.pth > best_model.pth
         seg_candidates = [
             # Local paths (for non-Docker)
+            "../Archive 2/checkpoints_deeplab/best_deeplabv3plus (1).pth",
+            "../Archive 2/checkpoints_deeplab/best_deeplabv3plus.pth",
+            "../Archive 2/checkpoints_deeplab/best_model.pth",
             "../checkpoints_deeplab/best_deeplabv3plus (1).pth",
             "../checkpoints_deeplab/best_deeplabv3plus.pth", 
             "../checkpoints_deeplab/best_model.pth",
             # Docker paths
+            "/app/Archive 2/checkpoints_deeplab/best_deeplabv3plus (1).pth",
+            "/app/Archive 2/checkpoints_deeplab/best_deeplabv3plus.pth",
+            "/app/Archive 2/checkpoints_deeplab/best_model.pth",
             "/app/checkpoints_deeplab/best_deeplabv3plus (1).pth",
             "/app/checkpoints_deeplab/best_deeplabv3plus.pth",
             "/app/checkpoints_deeplab/best_model.pth",
@@ -118,8 +124,10 @@ class AuthenticDetector:
             logger.warning("Could not load segmenter weights from any checkpoint path")
         
         # Load classifier weights
-        clf_path = "/app/checkpoints_efficientnet/best_model.pth"
-        if os.path.exists("../checkpoints_efficientnet/best_model.pth"):
+        clf_path = "/app/Archive 2/checkpoints_efficientnet_sd_2.5e-5/best_model.pth"
+        if os.path.exists("../Archive 2/checkpoints_efficientnet_sd_2.5e-5/best_model.pth"):
+            clf_path = "../Archive 2/checkpoints_efficientnet_sd_2.5e-5/best_model.pth"
+        elif os.path.exists("../checkpoints_efficientnet/best_model.pth"):
             clf_path = "../checkpoints_efficientnet/best_model.pth"
         
         try:

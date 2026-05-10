@@ -21,9 +21,7 @@ services:
     networks:
       - aperture_net
     volumes:
-      - ./checkpoints_efficientnet:/app/checkpoints_efficientnet
-      - ./checkpoints_deeplab:/app/checkpoints_deeplab
-      - ./checkpoints_resnet:/app/checkpoints_resnet
+      - ./Archive 2:/app/Archive 2:ro
     environment:
       - PYTHONUNBUFFERED=1
     # Healthcheck to confirm the API is responsive before frontend connects

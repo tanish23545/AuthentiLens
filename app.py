@@ -42,16 +42,21 @@ except Exception as e:
 # CONFIG
 # =============================================================================
 
+CHECKPOINT_ROOT = os.getenv('CHECKPOINT_ROOT', './Archive 2')
+
+def checkpoint_path(*parts: str) -> str:
+    return os.path.join(CHECKPOINT_ROOT, *parts)
+
 # Segmentation
 SEGMENTATION_IMAGE_SIZE = 512
 SEGMENTATION_MODEL_OPTIONS = {
     'DeepLabV3Plus (best_model)': {
         'architecture': 'deeplabv3plus',
-        'checkpoint_path': './checkpoints_deeplab/best_model.pth',
+        'checkpoint_path': checkpoint_path('checkpoints_deeplab', 'best_model.pth'),
     },
     'UNet (best_model)': {
         'architecture': 'unet',
-        'checkpoint_path': './checkpoints_unet/best_model.pth',
+        'checkpoint_path': checkpoint_path('checkpoints_unet', 'best_model.pth'),
     },
 }
 
@@ -60,19 +65,19 @@ CLASSIFIER_IMAGE_SIZE = 224
 CLASSIFIER_MODEL_OPTIONS = {
     'ResNet-50 (sd_2.5e-5)': {
         'architecture': 'resnet50',
-        'checkpoint_path': './checkpoints_resnet_sd_2.5e-5/best_model.pth',
+        'checkpoint_path': checkpoint_path('checkpoints_resnet_sd_2.5e-5', 'best_model.pth'),
     },
     'ResNet-50 (sd_1e-4)': {
         'architecture': 'resnet50',
-        'checkpoint_path': './checkpoints_resnet_sd_1e-4/best_model.pth',
+        'checkpoint_path': checkpoint_path('checkpoints_resnet_sd_1e-4', 'best_model.pth'),
     },
     'EfficientNet-B0 (sd_2.5e-5)': {
         'architecture': 'efficientnet_b0',
-        'checkpoint_path': './checkpoints_efficientnet_sd_2.5e-5/best_model.pth',
+        'checkpoint_path': checkpoint_path('checkpoints_efficientnet_sd_2.5e-5', 'best_model.pth'),
     },
     'EfficientNet-B0 (sd_1e-4)': {
         'architecture': 'efficientnet_b0',
-        'checkpoint_path': './checkpoints_efficientnet_sd_1e-4/best_model.pth',
+        'checkpoint_path': checkpoint_path('checkpoints_efficientnet_sd_1e-4', 'best_model.pth'),
     },
 }
 

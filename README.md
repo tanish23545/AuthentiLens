@@ -1,41 +1,85 @@
-# Image Forgery Classification Dataset (SD2)
+# AuthentiLens
 
-This dataset contains perfectly class-balanced 224x224 patches extracted from the SD2 forgery dataset mappings. 
-For every source image containing a manipulated region:
-- `FAKE`: A crop explicitly centered on the bounding box of the generated/manipulated mask.
-- `REAL`: A crop from the identical unmanipulated background region from the same image.
+AuthentiLens is an image forensics project for detecting manipulated images and visualizing suspected tampered regions. It combines classification models, segmentation models, and a Noiseprint-inspired residual analysis workflow.
 
-This perfectly balances artifacts, scene semantics, and visual properties across the Fake vs. Real classes.
+## Model Checkpoints
 
-## Dataset Splits
+Large model checkpoints are hosted on Hugging Face instead of GitHub:
 
-| Split  | FAKE Count | REAL Count | Total Images |
-| ------ | ---------- | ---------- | ------------ |
-| Train  | 5567       | 5567       | 11134        |
-| Val    | 798        | 798        | 1596         |
-| Test   | 816        | 816        | 1632         |
+https://huggingface.co/KajuPeanuts/authentilens-checkpoints
 
-- **Total:** 14,362 images
-- **Resolution:** 224x224 px
+The app expects checkpoints locally in:
 
-## Directory Structure
-
-```
-sd2-classification/
-├── train/
-│   ├── FAKE/
-│   └── REAL/
-├── val/
-│   ├── FAKE/
-│   └── REAL/
-├── test/
-│   ├── FAKE/
-│   └── REAL/
-├── metadata.json
-└── README.md
+```text
+Archive 2/
 ```
 
-## Metadata structure
+This folder is ignored by Git so large `.pth` files are not pushed to GitHub.
 
-A robust `metadata.json` ties every single patch (like `134886.jpg_fake.png`) back to its original `source` file, its original mask bounding box coordinates, and its label.
+## Download Checkpoints
 
+Install the Hugging Face Hub package:
+
+```powershell
+pip install -U "huggingface_hub[cli]"
+```
+
+Login if the repo is private:
+
+```powershell
+hf auth login
+```
+
+Download the checkpoints into `Archive 2`:
+
+```powershell
+python download_checkpoints.py
+```
+
+## Run Without Docker
+
+Create and activate a virtual environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
+pip install -r backend\requirements.txt
+pip install -r frontend\requirements.txt
+```
+
+Start the backend in one terminal:
+
+```powershell
+cd backend
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+Start the frontend in another terminal:
+
+```powershell
+cd frontend
+streamlit run app.py
+```
+
+Open:
+
+```text
+http://localhost:8501
+```
+
+## Run Enhanced Streamlit Demo
+
+The root `app.py` loads all model families from `Archive 2`:
+
+```powershell
+streamlit run app.py
+```
+
+## Tech Stack
+
+Python, PyTorch, Torchvision, Segmentation Models PyTorch, OpenCV, NumPy, Pillow, FastAPI, Streamlit, Hugging Face Hub.
