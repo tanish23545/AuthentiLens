@@ -120,11 +120,6 @@ Future Work and Direction
 2. Frequency and Noise Domain Features: Taking inspiration from State-Of-The-Art models like DIRE and FIRE, we intend to introduce frequency domain or noise-residual features into our models, rather than relying solely on RGB pixel data.
 3. Enhanced Web Interface: For the final presentation, our live evaluation platform will be updated to allow users to toggle between current models, our upcoming joint-training models, and established SOTA baseline models for side-by-side performance comparisons.
 
-Contributions:
-1. Divyanshu: research on segmentation datasets, fine-tune and evaluate segmentation models, web-interface
-2. Garvit: research on classification datasets, fine-tune and evaluate classification models, custom classification dataset, evaluate overall pipeline, web-interface
-3. Rewant: Research relevant models and datasets
-4. Tanish: Research relevant models and datasets
 
 Future tasks:
 1. Divyanshu: Research relevant datasets and implement joint training, try frequency and noise domain based improvements over baseline models
