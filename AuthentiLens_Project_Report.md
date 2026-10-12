@@ -241,6 +241,7 @@ streamlit run app.py
 docker compose up --build
 ```
 
+
 ## 12. Conclusion
 
 AuthentiLens demonstrates a practical dual-purpose forensic pipeline: image-level authenticity prediction plus tamper localization. The project identifies a common evaluation trap (fake-only benchmarks), corrects it with balanced dataset construction, and shows that hybrid classifier-segmenter reasoning can dramatically improve fake detection TPR in diffusion-manipulation settings. The next major step is improving localization precision and generalization through joint learning and broader forensic feature design.
